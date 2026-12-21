@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://veyora-backend-yi9w.onrender.com/api/:path*"
+      "destination": "https://veyora-backend.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",

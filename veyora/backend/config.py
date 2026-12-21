@@ -38,7 +38,15 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.environ.get("VEYORA_DB_URI", f"sqlite:///{DB_PATH}")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     # Generous lock timeout so concurrent writers queue instead of failing.
-    SQLALCHEMY_ENGINE_OPTIONS = {"connect_args": {"timeout": 15}}
+  if SQLALCHEMY_DATABASE_URI.startswith("sqlite"):
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "connect_args": {"timeout": 15}
+    }
+else:
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300
+    }
 
     # Demo-account shortcut logins are only available when explicitly enabled.
     DEMO_MODE = os.environ.get("VEYORA_DEMO_MODE", "0") == "1"

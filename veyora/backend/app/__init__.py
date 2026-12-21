@@ -66,7 +66,7 @@ def _upgrade_schema() -> None:
             ("jira_key", "VARCHAR(40)"),
             ("jira_url", "VARCHAR(255)"),
             ("jira_status", "VARCHAR(60)"),
-            ("jira_updated_at", "DATETIME"),
+            ("jira_updated_at", "TIMESTAMP"),
         ]:
             if col_name not in existing:
                 try:

@@ -69,7 +69,8 @@ class Appointment(db.Model):
             "date",
             "start_time",
             unique=True,
-            sqlite_where=text("status = 'CONFIRMED'"),
+         sqlite_where=text("status = 'CONFIRMED'"),
+postgresql_where=text("status = 'CONFIRMED'"),
         ),
         CheckConstraint(
             "status IN ('CONFIRMED','COMPLETED','CANCELLED')",
